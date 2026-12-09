@@ -99,7 +99,7 @@ Mã lỗi: `ACTION_NOT_ALLOWED`, `INVALID_TARGET`, `PHASE_MISMATCH`, `PLAYER_DEA
 | `NARRATOR_VIEW` | `FullView = { roles: [{playerId, role, alive}], nightChoices: [{playerId, role, targetId}], silencedId, bittenId, curseIntent }` | Chỉ quản trò là người: khi bắt đầu ván và mỗi khi có lựa chọn ban đêm thay đổi |
 | `ACTION_ACK` | `{ actionType, targetId }` | Người vừa gửi action hợp lệ |
 | `SPECTATOR_CHAT` | `{ id, fromId, text }` | Kênh chat khán giả trong ván: gửi riêng tới người chết, khán giả, quản trò là người |
-| `SPECTATOR_VIEW` | `FullView` (như `NARRATOR_VIEW`) | Chỉ khán giả (không gồm người chết): khi vào xem, đầu ván, và mỗi khi có thay đổi |
+| `SPECTATOR_VIEW` | `FullView` (như `NARRATOR_VIEW`, nhưng `nightChoices` **không có lựa chọn của Tiên tri**: chỉ quản trò là người biết Tiên tri soi ai) | Chỉ khán giả (không gồm người chết): khi vào xem, đầu ván, và mỗi khi có thay đổi |
 | `ROOM_SNAPSHOT` | xem dưới | Trả lời `sync` |
 
 ```ts

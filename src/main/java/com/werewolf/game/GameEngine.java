@@ -645,8 +645,10 @@ final class GameEngine {
 	// ---------------------------------------------------------------- góc nhìn
 
 	/** NARRATOR_VIEW / SPECTATOR_VIEW: toàn bộ vai và lựa chọn ban đêm. */
-	FullView fullView(GameState g) {
+	FullView fullView(GameState g, boolean spectator) {
 		var choices = g.getNightChoices().entrySet().stream()
+				// Tiên tri soi ai chỉ quản trò là người được biết; khán giả không (Kam 09/12).
+				.filter(e -> !spectator || g.player(e.getKey()).map(Player::getRole).orElse(null) != Role.SEER)
 				.map(e -> new NightChoiceView(e.getKey(), g.player(e.getKey()).map(Player::getRole).orElse(null), e.getValue()))
 				.toList();
 		return new FullView(g.getPlayers().stream().map(p -> new RoleView(p.getId(), p.getRole(), p.isAlive())).toList(),

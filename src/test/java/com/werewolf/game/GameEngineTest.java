@@ -204,6 +204,15 @@ class GameEngineTest {
 	}
 
 	@Test
+	void spectatorViewHidesWhomSeerChecked() {
+		var g = night();
+		toStep(g, SEER);
+		act(g, 2, "NIGHT_TARGET", p(5));
+		assertThat(engine.fullView(g, false).nightChoices()).anyMatch(c -> c.role() == SEER);
+		assertThat(engine.fullView(g, true).nightChoices()).noneMatch(c -> c.role() == SEER);
+	}
+
+	@Test
 	void curseConvertsVictimAndSeerSeesNewWolf() {
 		var g = night();
 		act(g, 0, "NIGHT_TARGET", p(5)); // cắn Thợ săn

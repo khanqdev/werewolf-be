@@ -190,7 +190,7 @@ Trong ván, người chết và khán giả đọc được chat chung nhưng kh
 ### 4.2 Khán giả
 
 - Ai vào phòng khi ván đã bắt đầu (kể cả người vừa rời ván rồi vào lại) thành **khán giả**. Mật khẩu phòng vẫn áp dụng. Khán giả không tính vào `maxPlayers`, tối đa 20 khán giả mỗi phòng (`ROOM_FULL` nếu vượt).
-- Khán giả thấy **đầy đủ thông tin** (Kam chốt 03/12): vai của mọi người chơi ngay từ khi vào, lựa chọn ban đêm, người bị câm, cùng mọi thứ công khai. Nhận qua `SPECTATOR_VIEW` (giống `NARRATOR_VIEW`).
+- Khán giả thấy **đầy đủ thông tin** (Kam chốt 03/12): vai của mọi người chơi ngay từ khi vào, lựa chọn ban đêm, (trừ việc Tiên tri soi ai, Kam 09/12: chỉ Tiên tri và quản trò là người biết), người bị câm, cùng mọi thứ công khai. Nhận qua `SPECTATOR_VIEW` (giống `NARRATOR_VIEW`).
 - Để không lộ cho người chơi: khán giả **luôn tắt mic** và chỉ chat trong kênh khán giả (`SPECTATOR`); người chơi còn sống không bao giờ nhận kênh này. Người chết cũng ở kênh khán giả nhưng **không** nhận `SPECTATOR_VIEW` (vẫn chỉ thấy thông tin công khai).
 - Khán giả nghe: như người chết (nghe ban ngày, không nghe ban đêm).
 - Khi ván kết thúc và phòng về LOBBY, khán giả thành thành viên bình thường nếu còn chỗ (theo thứ tự vào), người còn lại vẫn là khán giả.
