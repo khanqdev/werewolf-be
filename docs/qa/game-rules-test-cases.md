@@ -167,7 +167,7 @@ Người bị câm **không làm được gì** từ `DAY_ANNOUNCE` tới hết 
 | GR_ROLE_SIL_03 | Mic bị chặn ở server | Token / quyền LiveKit của A có `canPublish = false`; client sửa code để publish vẫn bị SFU từ chối, người khác không nghe được A |
 | GR_ROLE_SIL_04 | A vẫn nghe | A vẫn subscribe được kênh chung ban ngày |
 | GR_ROLE_SIL_05 | A gửi `VOTE` (kể cả bầu trắng, kể cả từ client đã sửa) | `PLAYER_SILENCED` trên `/user/queue/errors`; không có phiếu của A |
-| GR_ROLE_SIL_05c | Mọi người sống **trừ A** đã bầu | `DAY_VOTE` kết thúc sớm (không chờ A) |
+| GR_ROLE_SIL_05c | Mọi người sống **trừ A** đã bầu | `DAY_VOTE` vẫn chạy hết giờ (không kết thúc sớm) |
 | GR_ROLE_SIL_05d | `VOTE_PROGRESS` | Tổng số người được bầu không tính A |
 | GR_ROLE_SIL_05e | `VOTE_RESULT` | A không có trong danh sách người bầu; đếm phiếu, hoà, phiếu trắng nhiều nhất tính trên những người được bầu |
 | GR_ROLE_SIL_05f | UI của A trong `DAY_VOTE` | Nút bầu bị khoá, có ghi chú "Bạn đang bị câm" (FE/E2E) |
@@ -227,7 +227,7 @@ Người bị câm **không làm được gì** từ `DAY_ANNOUNCE` tới hết 
 | GR_VOTE_08 | Người chết / `LEFT` / khán giả / quản trò / người đang bị câm bỏ phiếu | Bị từ chối |
 | GR_VOTE_09 | Bầu cho người chết / người ngoài ván / quản trò | Bị từ chối |
 | GR_VOTE_10 | Bầu ngoài `DAY_VOTE` | Bị từ chối |
-| GR_VOTE_11 | Mọi người sống (trừ người bị câm) đã bầu | `DAY_VOTE` kết thúc sớm |
+| GR_VOTE_11 | Mọi người sống (trừ người bị câm) đã bầu | `DAY_VOTE` vẫn chạy hết giờ, ai cũng đổi phiếu được |
 | GR_VOTE_12 | 20 người bầu đồng thời (race) | Không mất/không trùng phiếu |
 | GR_VOTE_13 | Trong lúc bầu | Chỉ có `VOTE_PROGRESS`, không lộ ai bầu ai; `VOTE_RESULT` công khai |
 | GR_VOTE_14 | `revealRoleOnDeath = false`, A bị loại | `VOTE_RESULT` không chứa vai A |
