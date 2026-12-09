@@ -65,7 +65,7 @@ Mặc định khi tạo phòng: 2 Sói, 1 Tiên tri, 1 Bảo vệ, 1 Phù thủy
 | Chế độ | Diễn ra thế nào |
 |---|---|
 | `AUTO` | Bắt đầu ván, hệ thống xáo bộ thẻ và chia mỗi người 1 thẻ, rồi vào `ROLE_REVEAL`. |
-| `PICK` (mặc định) | Bắt đầu ván vào pha `ROLE_PICK` (30s): mọi người thấy một lưới thẻ úp, số thẻ = số người chơi. Mỗi người bấm chọn 1 thẻ chưa ai lấy (ai bấm trước được trước) và lật để xem vai của mình. Người khác chỉ thấy thẻ đó đã có người lấy, không thấy vai. Hết giờ mà ai chưa chọn thì hệ thống chia ngẫu nhiên thẻ còn lại. Sau đó vào `ROLE_REVEAL`. |
+| `PICK` (mặc định) | Bắt đầu ván vào pha `ROLE_PICK` (45s): mọi người thấy một lưới thẻ úp, số thẻ = số người chơi. Mỗi người bấm chọn 1 thẻ chưa ai lấy (ai bấm trước được trước) và lật để xem vai của mình. Người khác chỉ thấy thẻ đó đã có người lấy, không thấy vai. Hết giờ mà ai chưa chọn thì hệ thống chia ngẫu nhiên thẻ còn lại. Sau đó vào `ROLE_REVEAL`. |
 
 Ở cả hai chế độ, bộ thẻ được xáo phía server; vị trí thẻ úp không tiết lộ gì về vai.
 
@@ -84,7 +84,7 @@ Quy tắc của `PICK` (server quyết định, client chỉ gửi ý định):
 ## 3. State machine
 
 ```
-LOBBY ─start (host, ≥8 người chơi)─▶ [ROLE_PICK 30s nếu PICK] ─▶ ROLE_REVEAL 10s
+LOBBY ─start (host, ≥8 người chơi)─▶ [ROLE_PICK 45s nếu PICK] ─▶ ROLE_REVEAL 10s
   ▲                                                                   │
   │        ┌──────────────────────────────────────────────────────────┘
   │        ▼
