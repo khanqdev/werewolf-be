@@ -19,7 +19,7 @@ Các luật còn lại nằm ở §1–§5; mục này chỉ giữ những gì k
 | Tiên tri (`SEER`) | Dân | Mỗi đêm soi 1 người: biết người đó **có phải phe Sói hay không** (không biết vai cụ thể). Sói nguyền và người bị nguyền (kể cả trong chính đêm đó) đều ra **là Sói**. |
 | Pháp sư câm lặng (`SILENCER`) | Dân | Mỗi đêm chọn 1 người (không phải mình) để **câm**: suốt ban ngày hôm sau (từ `DAY_ANNOUNCE` tới hết `VOTE_RESULT`) người đó **không làm được gì** (Kam chốt 03/12): bị server tắt mic, không chat (mọi kênh), không bỏ phiếu, không dùng khả năng nào trong ngày đó (vd. Thợ săn bị treo trong ngày đó thì không được bắn; host bị câm không bấm được `SKIP_DISCUSSION`). Vẫn nghe, xem và được rời phòng. **Những người chơi khác không biết ai bị câm** (Kam 08/12): chỉ người đó, quản trò là người và khán giả được báo; người sống khác chỉ thấy người đó im lặng. Không câm cùng một người 2 đêm liên tiếp (chỉ so với mục tiêu của **đêm ngay trước**; đêm trước bỏ lượt thì không có giới hạn nào). Không ảnh hưởng kênh Sói ban đêm. Pháp sư chết trong đêm thì lời câm đêm đó vẫn có hiệu lực. |
 | Bảo vệ (`BODYGUARD`) | Dân | Mỗi đêm bảo vệ 1 người (có thể là mình) khỏi bị Sói giết. Không bảo vệ cùng một người 2 đêm liên tiếp (chỉ so với đêm ngay trước, giống Pháp sư). Không chặn được bình độc của Phù thủy. |
-| Phù thủy (`WITCH`) | Dân | Có **1 bình cứu** và **1 bình độc** cho cả ván. Mỗi đêm, sau khi bầy Sói chốt, được biết ai bị cắn và có thể: dùng bình cứu cho người đó, và/hoặc dùng bình độc giết 1 người bất kỳ. Dùng được cả hai trong cùng một đêm. **Được tự cứu mình.** Phù thủy luôn thấy mục tiêu của bầy Sói, kể cả khi người đó đã được Bảo vệ (không biết việc bảo vệ); dùng bình cứu là **mất bình**, dù người đó vốn đã an toàn. |
+| Phù thủy (`WITCH`) | Dân | Có **1 bình cứu** và **1 bình độc** cho cả ván. Mỗi đêm, sau khi bầy Sói chốt, được biết ai bị cắn và có thể: dùng bình cứu cho người đó, và/hoặc dùng bình độc giết 1 người bất kỳ. Dùng được cả hai trong cùng một đêm. **Được tự cứu mình.** Phù thủy luôn thấy mục tiêu của bầy Sói, kể cả khi người đó đã được Bảo vệ (không biết việc bảo vệ); dùng bình cứu là **mất bình**, dù người đó vốn đã an toàn. Hết bình vẫn được gọi mỗi đêm như thường (không lộ việc đã dùng); bình đã dùng gửi lại → `ACTION_NOT_ALLOWED`, `NIGHT_ACTION_REQUIRED.constraints.potions` cho FE biết bình nào còn. |
 | Kẻ phản bội (`MINION`) | Sói | Không có hành động đêm. Khi vào `ROLE_REVEAL` ("đêm đầu") được biết danh sách Sói; ngoài ra được quản trò gọi **đúng một lần, ở đêm 1** (§3.0) để giữ nhịp; không có hành động, không vào kênh Sói, không biết người bị nguyền về sau. Sói **không** biết ai là Kẻ phản bội. Tiên tri soi ra **không phải Sói**. Khi đếm thắng thua được tính như **Dân** (§3.3), nhưng thắng/thua cùng phe Sói. Sói cắn được Kẻ phản bội. |
 | Thợ săn (`HUNTER`) | Dân | Khi chết (bị cắn, bị treo, hoặc trúng độc), được **bắn 1 người** còn sống, người đó chết ngay. Không chọn trong thời gian cho phép = không bắn. Bị nguyền thành Sói thì mất khả năng này. |
 | Dân (`VILLAGER`) | Dân | Không có. |
@@ -95,7 +95,7 @@ LOBBY ─start (host, ≥8 người chơi)─▶ [ROLE_PICK 30s nếu PICK] ─�
   │        │                                                   │ không
   │        │      DAY_DISCUSSION (discussionSeconds) ◀──────────┘
   │        │        ▼
-  │        │      DAY_VOTE (voteSeconds; sớm khi mọi người được bầu đã bầu)
+  │        │      DAY_VOTE (voteSeconds; chạy hết giờ, không kết thúc sớm để ai cũng đổi phiếu được)
   │        │        ▼
   │        └──── VOTE_RESULT 8s ─▶ [HUNTER_SHOT 15s] ─ thắng? ─▶ ENDED
 ```
@@ -143,7 +143,7 @@ Không chọn trước khi hết giờ = bỏ lượt.
 
 ### 3.2 Bỏ phiếu ban ngày
 - Chỉ người sống và không bị câm được bầu. Được bầu trắng (`targetId: null`). Người bị câm vẫn có thể bị bầu loại.
-- Người bị câm gửi `VOTE` → server từ chối với lỗi `PLAYER_SILENCED`. `VOTE_PROGRESS.aliveCount` là **toàn bộ người còn sống** (để không lộ ai bị câm); người bị câm không tính vào điều kiện kết thúc sớm, và không có trong `VOTE_RESULT.tally`. Không có ngưỡng đa số: chỉ so số phiếu giữa các phiếu đã bỏ (nhiều nhất bị loại, hoà → không ai).
+- Người bị câm gửi `VOTE` → server từ chối với lỗi `PLAYER_SILENCED`. `VOTE_PROGRESS.aliveCount` là **toàn bộ người còn sống** (để không lộ ai bị câm); vote không kết thúc sớm, và không có trong `VOTE_RESULT.tally`. Không có ngưỡng đa số: chỉ so số phiếu giữa các phiếu đã bỏ (nhiều nhất bị loại, hoà → không ai).
 - Người nhiều phiếu nhất bị loại. **Hoà hoặc phiếu trắng nhiều nhất → không ai bị loại.** Lời dẫn `VOTE_NONE`: "Hoà phiếu, không ai bị treo cổ hôm nay." khi hai người trở lên đồng số phiếu cao nhất; các trường hợp còn lại (phiếu trắng nhiều nhất, không ai bầu) là "Không ai bị treo cổ hôm nay."
 - **Phiếu công khai ngay khi bầu** (Kam chốt 05/12): mỗi lần có người bỏ hoặc đổi phiếu, cả phòng (người chơi, người chết, khán giả) thấy ai đang bầu ai qua `VOTE_TARGETS`; FE hiện avatar người bầu trên ô người bị chọn. Đổi phiếu được tới hết giờ, phiếu cuối có hiệu lực. `VOTE_RESULT` vẫn chốt kết quả.
 

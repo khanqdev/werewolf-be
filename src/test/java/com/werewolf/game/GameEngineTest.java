@@ -190,6 +190,19 @@ class GameEngineTest {
 	}
 
 	@Test
+	void witchIsStillCalledButUsedPotionsAreRejected() {
+		var g = night();
+		g.setHealUsed(true);
+		g.setPoisonUsed(true);
+		act(g, 0, "NIGHT_TARGET", p(7));
+		toStep(g, WITCH);
+		assertThat(g.getPhase()).isEqualTo(Phase.NIGHT_WITCH); // vẫn được gọi dù hết bình
+		assertThatThrownBy(() -> witch(g, true, null)).hasFieldOrPropertyWithValue("code", "ACTION_NOT_ALLOWED");
+		assertThatThrownBy(() -> witch(g, false, p(0))).hasFieldOrPropertyWithValue("code", "ACTION_NOT_ALLOWED");
+		witch(g, false, null); // chỉ bỏ lượt
+	}
+
+	@Test
 	void witchMayHealHerselfAndLosesPotionEvenIfGuarded() {
 		var g = night();
 		act(g, 0, "NIGHT_TARGET", p(4));
@@ -402,7 +415,10 @@ class GameEngineTest {
 		for (int voter : new int[] {0, 1, 3, 4}) act(g, voter, "VOTE", p(5));
 		act(g, 6, "VOTE", null);
 		act(g, 7, "VOTE", p(0));
-		act(g, 5, "VOTE", p(0)); // người cuối → hết vote sớm
+		act(g, 5, "VOTE", p(4)); // đủ phiếu vẫn không hết sớm: đổi phiếu được tới hết giờ
+		act(g, 5, "VOTE", p(0));
+		assertThat(g.getPhase()).isEqualTo(Phase.DAY_VOTE);
+		advance(g);
 		assertThat(g.getPhase()).isEqualTo(Phase.VOTE_RESULT);
 		var result = (GameEngine.VoteResult) events("VOTE_RESULT").getFirst().payload();
 		assertThat(result.eliminated().playerId()).isEqualTo(p(5));
@@ -458,6 +474,7 @@ class GameEngineTest {
 		while (g.getPhase() != Phase.DAY_VOTE) advance(g);
 		for (int i = 1; i < 8; i++) act(g, i, "VOTE", p(0));
 		act(g, 0, "VOTE", null);
+		advance(g);
 		assertThat(g.getPhase()).isEqualTo(Phase.VOTE_RESULT);
 		advance(g);
 		assertThat(g.getPhase()).isEqualTo(Phase.ENDED);

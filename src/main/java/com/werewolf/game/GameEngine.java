@@ -211,7 +211,7 @@ final class GameEngine {
 		out.user(actor, "ACTION_ACK", new ActionAck("VOTE", target));
 		out.pub("VOTE_PROGRESS", new VoteProgress(g.getVoted().size(), g.alive().size()));
 		out.pub("VOTE_TARGETS", voteTargets(g));
-		if (g.getVoted().containsAll(eligibleVoters(g))) advance(g, out);
+		// không kết thúc sớm khi đủ phiếu: ai cũng đổi phiếu được tới hết giờ (Kam 09/12)
 	}
 
 	private void wolfChat(GameState g, UUID actor, String text, Outbox out) {
@@ -713,10 +713,6 @@ final class GameEngine {
 	}
 
 	// ---------------------------------------------------------------- tiện ích
-
-	private List<UUID> eligibleVoters(GameState g) {
-		return g.alive().stream().map(Player::getId).filter(id -> !id.equals(g.getSilencedToday())).toList();
-	}
 
 	private List<UUID> candidates(GameState g, UUID self) {
 		return g.alive().stream().map(Player::getId).filter(id -> !id.equals(self)).toList();
