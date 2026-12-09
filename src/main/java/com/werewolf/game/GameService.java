@@ -207,10 +207,10 @@ public class GameService implements GameHooks {
 	}
 
 	private void sendViews(GameState g, List<UUID> spectators) {
-		var view = engine.fullView(g);
 		var code = g.getRoomCode();
-		if (g.getNarratorId() != null) events.toUser(g.getNarratorId(), code, "NARRATOR_VIEW", view);
-		spectators.forEach(u -> events.toUser(u, code, "SPECTATOR_VIEW", view));
+		if (g.getNarratorId() != null) events.toUser(g.getNarratorId(), code, "NARRATOR_VIEW", engine.fullView(g, false));
+		var spectatorView = engine.fullView(g, true);
+		spectators.forEach(u -> events.toUser(u, code, "SPECTATOR_VIEW", spectatorView));
 	}
 
 	private void cancelTimer(String code) {
@@ -269,7 +269,7 @@ public class GameService implements GameHooks {
 	public void afterSync(String code, UUID userId, boolean spectator) {
 		store.find(code).ifPresent(g -> {
 			if (spectator || userId.equals(g.getNarratorId())) {
-				events.toUser(userId, code, spectator ? "SPECTATOR_VIEW" : "NARRATOR_VIEW", engine.fullView(g));
+				events.toUser(userId, code, spectator ? "SPECTATOR_VIEW" : "NARRATOR_VIEW", engine.fullView(g, spectator));
 			} else if (g.getPhase() == Phase.NIGHT && g.aliveWolves().contains(userId)) {
 				events.toUser(userId, code, "WOLF_TARGETS", engine.wolfTargets(g)); // F5 giữa đêm vẫn thấy bầy chọn ai
 			}
