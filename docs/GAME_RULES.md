@@ -117,7 +117,7 @@ Mỗi đêm chạy tuần tự các bước theo thứ tự cố định: **Sói
 - **Hết giờ mà không hành động = không chọn gì** (bỏ lượt): không cắn, không soi, không cứu/độc, không nguyền, không bảo vệ, không câm.
 - Thời lượng: Sói `nightSeconds`, Phù thủy 20 giây, Thợ săn và Kẻ phản bội 5 giây, các vai còn lại (Sói nguyền, Tiên tri, Bảo vệ, Pháp sư) 15 giây.
 - Chỉ người của vai đang được gọi mới gửi được `NIGHT_TARGET` (bước Sói/Tiên tri/Bảo vệ/Pháp sư), `CURSE` (bước Sói nguyền), `WITCH_ACTION` (bước Phù thủy); gửi sai lượt → `ACTION_NOT_ALLOWED`. `WOLF_CHAT` dùng được cả đêm.
-- Phù thủy được gọi sau bước Sói nguyền nên thấy mục tiêu của bầy ngay (`constraints.bittenId`); Bảo vệ được gọi **sau** Phù thủy nên không ảnh hưởng gì tới thông tin Phù thủy nhận.
+- Phù thủy được gọi sau bước Sói nguyền nên thấy mục tiêu của bầy ngay (`constraints.bittenId`, chỉ khi còn bình cứu; hết bình cứu thì `null`, Phù thủy không biết ai bị cắn); Phù thủy được gửi `WITCH_ACTION` lại nhiều lần trong bước của mình, lần cuối ghi đè lần trước. Bảo vệ được gọi **sau** Phù thủy nên không ảnh hưởng gì tới thông tin Phù thủy nhận.
 - Số liệu "đêm" giữ nguyên: `day` tăng ở bước đầu tiên của mỗi đêm; kết quả (`SEER_RESULT`, `NIGHT_RESULT`) chỉ gửi sau bước cuối (vì lời nguyền có thể bị Bảo vệ/Phù thủy huỷ sau khi Tiên tri đã soi, §3.1).
 
 ### 3.1 Giải quyết đêm (theo thứ tự)
