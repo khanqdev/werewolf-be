@@ -25,7 +25,7 @@ import org.springframework.http.HttpStatus;
  */
 final class GameEngine {
 
-	static final int ROLE_PICK_SECONDS = 30;
+	static final int ROLE_PICK_SECONDS = 45;
 	static final int ROLE_REVEAL_SECONDS = 10;
 	static final int WITCH_SECONDS = 20;
 	static final int ANNOUNCE_SECONDS = 8;
