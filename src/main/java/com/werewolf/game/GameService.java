@@ -270,7 +270,7 @@ public class GameService implements GameHooks {
 		store.find(code).ifPresent(g -> {
 			if (spectator || userId.equals(g.getNarratorId())) {
 				events.toUser(userId, code, spectator ? "SPECTATOR_VIEW" : "NARRATOR_VIEW", engine.fullView(g, spectator));
-			} else if (g.getPhase() == Phase.NIGHT && g.aliveWolves().contains(userId)) {
+			} else if (g.getPhase() == Phase.NIGHT && g.getNightStep() == Role.WEREWOLF && g.aliveWolves().contains(userId)) {
 				events.toUser(userId, code, "WOLF_TARGETS", engine.wolfTargets(g)); // F5 giữa đêm vẫn thấy bầy chọn ai
 			}
 		});
