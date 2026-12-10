@@ -177,7 +177,6 @@ final class GameEngine {
 		requirePhase(g, Phase.NIGHT_WITCH);
 		var p = alivePlayer(g, actor);
 		if (p.getRole() != Role.WITCH) throw bad("ACTION_NOT_ALLOWED", "Only the Witch acts now");
-		if (g.isWitchActed()) throw bad("ACTION_NOT_ALLOWED", "Already decided tonight");
 		if (heal && (g.isHealUsed() || g.getBitten() == null)) throw bad("ACTION_NOT_ALLOWED", "Cannot heal now");
 		if (poison != null) {
 			if (g.isPoisonUsed()) throw bad("ACTION_NOT_ALLOWED", "Poison already used");
@@ -415,7 +414,7 @@ final class GameEngine {
 				case CURSED_WOLF -> step == Role.CURSED_WOLF ? constraints("curseAvailable", true) : constraints();
 				case BODYGUARD -> constraints("cannotProtect", g.getBodyguardLast());
 				case SILENCER -> constraints("cannotSilence", g.getSilencerLast());
-				case WITCH -> constraints("bittenId", g.getBitten(), "potions", new Potions(!g.isHealUsed(), !g.isPoisonUsed()));
+				case WITCH -> constraints("bittenId", g.isHealUsed() ? null : g.getBitten(), "potions", new Potions(!g.isHealUsed(), !g.isPoisonUsed()));
 				default -> constraints();
 			};
 			out.user(p.getId(), "NIGHT_ACTION_REQUIRED", new ActionRequired(p.getRole(), step == Role.CURSED_WOLF ? List.of() : candidates(g, p.getId()), g.getEndsAt(), c));

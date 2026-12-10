@@ -190,6 +190,29 @@ class GameEngineTest {
 	}
 
 	@Test
+	void witchCanChangePoisonTargetBeforeTimeout() {
+		var g = night();
+		toStep(g, WITCH);
+		witch(g, false, p(0));
+		witch(g, false, p(1)); // chọn lại: ghi đè lựa chọn trước
+		finishNight(g);
+		assertThat(g.player(p(0)).orElseThrow().isAlive()).isTrue();
+		assertThat(g.player(p(1)).orElseThrow().isAlive()).isFalse();
+	}
+
+	@Test
+	void witchWithoutHealPotionDoesNotLearnBittenPlayer() {
+		var g = night();
+		g.setHealUsed(true);
+		act(g, 0, "NIGHT_TARGET", p(7));
+		toStep(g, WITCH);
+		var req = events("NIGHT_ACTION_REQUIRED").stream()
+				.filter(o -> ((GameEngine.ActionRequired) o.payload()).role() == WITCH).findFirst().orElseThrow();
+		var c = ((GameEngine.ActionRequired) req.payload()).constraints();
+		assertThat(c.get("bittenId")).isNull();
+	}
+
+	@Test
 	void witchIsStillCalledButUsedPotionsAreRejected() {
 		var g = night();
 		g.setHealUsed(true);
